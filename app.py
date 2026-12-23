@@ -7,8 +7,21 @@ books = []
 
 @app.route("/")
 def home():
-    return render_template("index.html", books=books)
+    search_query = request.args.get("search", "").strip()
 
+    if search_query:
+        filtered_books = [
+            book for book in books
+            if search_query.lower() in book["title"].lower()
+        ]
+    else:
+        filtered_books = books
+
+    return render_template(
+        "index.html",
+        books=filtered_books,
+        search_query=search_query
+    )
 
 @app.route("/add", methods=["POST"])
 def add_book():

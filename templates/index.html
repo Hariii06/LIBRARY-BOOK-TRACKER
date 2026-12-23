@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,6 +29,18 @@
         <section class="book-section">
             <h2>Library Books</h2>
 
+            <!-- Search Book Form -->
+            <form action="/" method="GET" class="search-form">
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by book title"
+                    value="{{ search_query }}">
+                <button type="submit">Search</button>
+                <a href="/">Clear</a>
+            </form>
+
+            <!-- Display Books -->
             {% if books %}
             <table>
                 <thead>
@@ -58,9 +71,15 @@
                     {% endfor %}
                 </tbody>
             </table>
+
             {% else %}
-            <p class="empty">No books added yet. Add your first book!</p>
+                {% if search_query %}
+                <p class="empty">No matching books found.</p>
+                {% else %}
+                <p class="empty">No books added yet. Add your first book!</p>
+                {% endif %}
             {% endif %}
+
         </section>
 
     </div>
