@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Book Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>📚 Library Book Tracker</h1>
+            <p>Manage your library books easily</p>
+        </header>
+
+        <section class="form-section">
+            <h2>Add New Book</h2>
+
+            <form action="/add" method="POST">
+                <input type="text" name="title" placeholder="Enter Book Title" required>
+                <input type="text" name="author" placeholder="Enter Author Name" required>
+                <button type="submit">Add Book</button>
+            </form>
+        </section>
+
+        <section class="book-section">
+            <h2>Library Books</h2>
+
+            {% if books %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for book in books %}
+                    <tr>
+                        <td>{{ book.id }}</td>
+                        <td>{{ book.title }}</td>
+                        <td>{{ book.author }}</td>
+                        <td>{{ book.status }}</td>
+                        <td>
+                            {% if book.status == "Available" %}
+                            <a class="issue" href="/issue/{{ book.id }}">Issue</a>
+                            {% else %}
+                            <a class="return" href="/return/{{ book.id }}">Return</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="empty">No books added yet. Add your first book!</p>
+            {% endif %}
+        </section>
+
+    </div>
+
+</body>
+</html>
